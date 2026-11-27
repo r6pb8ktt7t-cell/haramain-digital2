@@ -49,4 +49,4 @@ jobs:
           
           curl -s -X POST "https://api.telegram.org/bot${{ secrets.TELEGRAM_TOKEN }}/sendMessage" \
             -H "Content-Type: application/json" \
-            -d "{\"chat_id\": \"${{ secrets.TELEGRAM_CHAT_ID }}\", \"text\": \"${EMOJI} ${STATUS}\\n🌐 https://r6pb8ktt7t-cell.github.io/haramain-digital2/\\n🏢 HARAMAIN DIGITAL\\n📅 $(date '+%Y-%m-%d %H:%M:%S')\"}"AT_ID }}\", \"text\": \"${EMOJI} ${STATUS}\\n🌐 https://r6pb8ktt7t-cell.github.io/haramain-digital2/\\n🏢 HARAMAIN DIGITAL\\n📅 $(date '+%Y-%m-%d %H:%M:%S')\"}"
+            -d "{\"chat_id\": \"${{ secrets.TELEGRAM_CHAT_ID }}\", \"text\": \"${EMOJI} ${STATUS}\\n🌐 https://r6pb8ktt7t-cell.github.io/haramain-digital2/\\n🏢 HARAMAIN DIGITAL\\n📅 $(date '+%Y-%m-%d %H:%M:%S')\"}"
