@@ -1,78 +1,208 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HARAMAIN DIGITAL | Premium Umrah Services</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <title>HARAMAIN DIGITAL | Умра · Фотостудия</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --gold: #d4af37;
+            --gold-light: #f5e6a3;
+            --dark: #0a0a0a;
+            --dark-light: #1a1a1a;
+            --text: #f5f5f5;
+            --text-muted: #a0a0a0;
+        }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #0a0a0a;
-            color: #f5f5f5;
+            background-color: var(--dark);
+            color: var(--text);
             line-height: 1.6;
-            overflow-x: hidden;
         }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
         /* Header */
         header {
-            padding: 30px 0;
+            padding: 20px 0;
             position: fixed;
             width: 100%;
             top: 0;
-            background: rgba(10, 10, 10, 0.9);
+            background: rgba(10, 10, 10, 0.95);
             backdrop-filter: blur(10px);
             z-index: 100;
             border-bottom: 1px solid rgba(212, 175, 55, 0.1);
         }
-
+        .nav { display: flex; justify-content: space-between; align-items: center; }
         .logo {
             font-family: 'Playfair Display', serif;
-            font-size: 24px;
+            font-size: 22px;
             font-weight: 700;
-            color: #d4af37;
-            letter-spacing: 2px;
+            color: var(--gold);
+            letter-spacing: 1px;
         }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--gold); }
+        .btn {
+            padding: 12px 28px;
+            background: var(--gold);
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+        .btn:hover { background: var(--gold-light); transform: translateY(-2px); }
 
-        /* Hero Section */
+        /* Hero */
         .hero {
             height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            background: radial-gradient(circle at center, #1a1a1a 0%, #0a0a0a 100%);
+            background: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #0a0a0a 100%);
             position: relative;
+            overflow: hidden;
         }
-
         .hero::before {
             content: '';
             position: absolute;
-            width: 100%;
-            height: 100%;
+            width: 100%; height: 100%;
             background: url('https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=1920&q=80') center/cover;
-            opacity: 0.15;
+            opacity: 0.1;
         }
-
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            max-width: 800px;
-        }
-
+        .hero-content { position: relative; z-index: 1; max-width: 800px; }
         .hero h1 {
             font-family: 'Playfair Display', serif;
-            font-size: clamp(40px, 8vw, 80px);
+            font-size: clamp(40px, 6vw, 72px);
             font-weight: 700;
             margin-bottom: 20px;
-            background: linear-gradient(135deg, #d4af37 0%, #f5e6a3 50%, #d4
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: clamp(16px, 2vw, 20px);
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+        .hero-buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .btn-outline {
+            padding: 12px 28px;
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+        .btn-outline:hover { background: var(--gold); color: var(--dark); }
+
+        /* Features */
+        .features { padding: 100px 0; background: var(--dark-light); }
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 60px;
+            color: var(--gold);
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .feature-card {
+            background: var(--dark);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .feature-card:hover { transform: translateY(-5px); border-color: var(--gold); }
+        .feature-icon { font-size: 40px; margin-bottom: 20px; }
+        .feature-card h3 { font-size: 22px; margin-bottom: 15px; color: var(--gold-light); }
+        .feature-card p { color: var(--text-muted); font-size: 15px; }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav">
+            <div class="logo">HARAMAIN DIGITAL</div>
+            <div class="nav-links">
+                <a href="#studio">Фотостудия</a>
+                <a href="#packages">Программы</a>
+                <a href="#calculator">Калькулятор</a>
+                <a href="#contact">Контакты</a>
+            </div>
+            <a href="#contact" class="btn">Оставить заявку</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Путь к двум святыням — без тревог</h1>
+            <p>Умра · премиальное сопровождение. Виза, перелёт, отели у Харамa, трансферы и сопровождающий.</p>
+            <div class="hero-buttons">
+                <a href="#calculator" class="btn">Рассчитать стоимость</a>
+                <a href="#studio" class="btn-outline">Загрузить своё фото</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="studio">
+        <div class="container">
+            <h2 class="section-title">Наш сервис</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📸</div>
+                    <h3>Фотостудия</h3>
+                    <p>Ваш снимок сохраняется в браузере навсегда. Загрузите фото Мекки или Медины — оно наполнит весь сайт.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🕋</div>
+                    <h3>Программы Умры</h3>
+                    <p>Четыре уровня сопровождения. Продолжительность, категория отеля, питание и трансферы заданы заранее.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧮</div>
+                    <h3>Калькулятор</h3>
+                    <p>Соберите поездку и увидите смету. Меняйте любой параметр — стоимость пересчитывается мгновенно.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏨</div>
+                    <h3>Отели Мекки и Медины</h3>
+                    <p>Проживание, проверенное по расстоянию до Харамa. Только лучшие локации для вашего спокойствия.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 HARAMAIN DIGITAL. Настраиваемый сайт агентства умры.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
